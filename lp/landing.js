@@ -1,6 +1,7 @@
 /* Landing pages — shared script (no dependencies).
-   1. Builds the Tally embed URL (base + treatment + utm_* from this page's URL)
+   1. Builds the Tally embed URL (base + treatment + utm_* + fbclid + fbp)
       and only THEN loads Tally's embed.js, which reads data-tally-src.
+      On submit, notes the treatment so the thank-you page can send Meta "Lead".
    2. Safety-net redirect of the whole window after submission (see below).
    3. Sticky mobile "Check availability" bar that hides while the form is on screen. */
 (function () {
@@ -10,16 +11,34 @@
   var THANK_YOU_PRIORITY = '/thank-you-priority/';
   var UTM_KEYS = ['utm_source', 'utm_campaign', 'utm_content'];
 
-  /* ---------- 1. Build the Tally URL, then load Tally ---------- */
+  /* ---------- 1. Build the Tally URL, then load Tally ----------
+     Passed to the form as hidden fields: treatment, utm_source, utm_campaign,
+     utm_content, fbclid (from this page's URL) and fbp (Meta's _fbp cookie,
+     which only exists once the visitor has accepted cookies and the pixel has
+     loaded). The form is loaded as it nears the screen, so a visitor who clicks
+     "Accept" on arriving still has their _fbp passed through. */
+  var CONSENT_KEY = 'ttr-cookie-consent';
+  var URL_KEYS = UTM_KEYS.concat(['fbclid']);
+  function readCookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function consented() { try { return window.localStorage.getItem(CONSENT_KEY) === 'accepted'; } catch (e) { return false; } }
+
   var iframe = document.querySelector('iframe[data-tally-base]');
-  if (iframe) {
+  var tallyStarted = false;
+  function startTally() {
+    if (tallyStarted) return;
+    tallyStarted = true;
     var base = iframe.getAttribute('data-tally-base');
     var params = [['treatment', iframe.getAttribute('data-treatment') || '']];
     var pageParams = new URLSearchParams(window.location.search);
-    UTM_KEYS.forEach(function (key) {
+    URL_KEYS.forEach(function (key) {
       var value = pageParams.get(key);
       if (value) params.push([key, value]);
     });
+    var fbp = readCookie('_fbp');
+    if (fbp) params.push(['fbp', fbp]);
     var query = params.map(function (p) {
       return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]);
     }).join('&');
@@ -34,6 +53,47 @@
       iframe.src = iframe.getAttribute('data-tally-src');
     };
     document.body.appendChild(s);
+  }
+  // If cookies are accepted, give the pixel up to 2 seconds to set _fbp first.
+  function startTallyWhenReady() {
+    var waited = 0;
+    (function check() {
+      if (!consented() || readCookie('_fbp') || waited >= 2000) return startTally();
+      waited += 100;
+      setTimeout(check, 100);
+    })();
+  }
+  if (iframe) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        startTallyWhenReady();
+      }, { rootMargin: '800px 0px' });
+      io.observe(iframe);
+    } else {
+      startTallyWhenReady();
+    }
+  }
+
+  /* ---------- Lead (Meta) ----------
+     Lead is NOT sent from this page. When the form is submitted we only note
+     the treatment in this tab's sessionStorage; the thank-you page that Tally
+     redirects to sends Lead once (via /lp/consent.js, and only with cookie
+     consent), then clears the note so a refresh can't send it again.
+     No form answers are ever stored or sent to Meta. */
+  var LEAD_KEY = 'ttr-pending-lead';
+  var leadNoted = false;
+  function noteLead(payload) {
+    if (leadNoted || !iframe) return;
+    leadNoted = true;
+    var id = (payload && (payload.id || payload.respondentId)) || String(Date.now());
+    try {
+      window.sessionStorage.setItem(LEAD_KEY, JSON.stringify({
+        treatment: iframe.getAttribute('data-treatment') || '',
+        id: String(id)
+      }));
+    } catch (e) { /* storage blocked: no Lead, the form still works */ }
   }
 
   /* ---------- 2. Safety-net redirect ----------
@@ -74,7 +134,10 @@
     if (!/^https:\/\/([a-z0-9-]+\.)?tally\.so$/.test(e.origin)) return;
     var data;
     try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
-    if (!data || data.event !== 'Tally.FormSubmitted') return;
+    if (!data) return;
+    if (data.event === 'Tally.FormRedirect') return noteLead(null);
+    if (data.event !== 'Tally.FormSubmitted') return;
+    noteLead(data.payload);
     var target = destination(data.payload && data.payload.fields);
     setTimeout(function () { window.top.location.href = target; }, 3000);
   });

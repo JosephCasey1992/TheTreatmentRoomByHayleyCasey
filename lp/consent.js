@@ -11,7 +11,8 @@
 (function () {
   'use strict';
 
-  var PIXEL_ID = '2620364468319768';
+  var PIXEL_ID = '2138061363495777';
+  var LEAD_KEY = 'ttr-pending-lead';         // set by /lp/landing.js when the Tally form is submitted
   var KEY = 'ttr-cookie-consent';            // 'accepted' | 'declined'
 
   function getChoice() { try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -31,6 +32,25 @@
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
+    sendPendingLead();
+  }
+
+  /* ---------- Lead: sent once, on the thank-you page after a form submission ----------
+     /lp/landing.js notes { treatment, id } in sessionStorage when the Tally form
+     is submitted. Here we send Lead with just the treatment name, then delete the
+     note, so it fires once per submission (never on a refresh or a direct visit). */
+  function sendPendingLead() {
+    if (!/^\/thank-you(-priority)?\/?$/.test(window.location.pathname)) return;
+    var lead = null;
+    try {
+      lead = JSON.parse(window.sessionStorage.getItem(LEAD_KEY) || 'null');
+      window.sessionStorage.removeItem(LEAD_KEY);
+    } catch (e) { return; }
+    if (!lead) return;
+    var names = { 'lip-blush': 'lip-blush', 'brows': 'brows', 'eyeliner': 'eyeliner' };
+    var name = names[lead.treatment];
+    if (!name) return;
+    window.fbq('track', 'Lead', { content_name: name }, { eventID: 'lead-' + String(lead.id).slice(0, 64) });
   }
   function revokePixel() { if (window.fbq) window.fbq('consent', 'revoke'); }
 
