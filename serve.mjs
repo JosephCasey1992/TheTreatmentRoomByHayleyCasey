@@ -62,93 +62,10 @@ async function handleSendMessage(req) {
   });
 }
 
-async function handleSendConsultation(req) {
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const d = JSON.parse(Buffer.concat(chunks).toString());
-
-  const sigBase64 = d.signature?.replace(/^data:image\/png;base64,/, '') ?? '';
-  const yesNo = (v) => v === 'Yes' ? '✅ Yes' : '❌ No';
-  const checked = (v) => v === 'on' ? '✅' : '—';
-
-  const html = `
-    <h2 style="font-family:serif;">Consultation Form — ${esc(d.fullName)}</h2>
-    <h3>Personal Details</h3>
-    <table cellpadding="6" style="border-collapse:collapse;width:100%;font-size:14px;">
-      <tr><td><strong>Full Name</strong></td><td>${esc(d.fullName)}</td></tr>
-      <tr><td><strong>Date of Birth</strong></td><td>${esc(d.dob)}</td></tr>
-      <tr><td><strong>Address</strong></td><td>${esc(d.address)}</td></tr>
-      <tr><td><strong>Mobile</strong></td><td>${esc(d.mobile)}</td></tr>
-      <tr><td><strong>Email</strong></td><td>${esc(d.email)}</td></tr>
-      <tr><td><strong>Medications</strong></td><td>${esc(d.medication) || 'None'}</td></tr>
-      <tr><td><strong>Referral</strong></td><td>${esc(d.referral) || '—'}</td></tr>
-    </table>
-    <h3>Allergies</h3>
-    <table cellpadding="6" style="border-collapse:collapse;width:100%;font-size:14px;">
-      <tr><td>Metals</td><td>${yesNo(d.al_metals)}</td><td>Foods</td><td>${yesNo(d.al_foods)}</td></tr>
-      <tr><td>Glycerine</td><td>${yesNo(d.al_glycerine)}</td><td>Pigments</td><td>${yesNo(d.al_pigments)}</td></tr>
-      <tr><td>Lidocaine</td><td>${yesNo(d.al_lidocaine)}</td><td>Antiseptics</td><td>${yesNo(d.al_antiseptics)}</td></tr>
-      <tr><td colspan="2"><strong>Other</strong></td><td colspan="2">${esc(d.otherAllergies) || 'None'}</td></tr>
-    </table>
-    <h3>Medical Questions</h3>
-    <table cellpadding="6" style="border-collapse:collapse;width:100%;font-size:14px;">
-      <tr><td>Dental injection to numb gums?</td><td>${yesNo(d.mq_dental)}</td></tr>
-      <tr><td>Ongoing antibiotic medication?</td><td>${yesNo(d.mq_antibiotics)}</td></tr>
-      <tr><td>Difficulty breathing / rapid heartbeat?</td><td>${yesNo(d.mq_breathing)}</td></tr>
-      <tr><td>Chemotherapy / radiation (last year)?</td><td>${yesNo(d.mq_chemo)}</td></tr>
-      <tr><td>Pregnant or possibly pregnant?</td><td>${yesNo(d.mq_pregnant)}</td></tr>
-      <tr><td>Breastfeeding?</td><td>${yesNo(d.mq_breastfeeding)}</td></tr>
-      <tr><td>MRI scan in next 3 months?</td><td>${yesNo(d.mq_mri)}</td></tr>
-      <tr><td>Laser / IPL scheduled?</td><td>${yesNo(d.mq_laser)}</td></tr>
-      <tr><td>Give blood?</td><td>${yesNo(d.mq_blood)}</td></tr>
-      <tr><td>Sensitised reaction to tattoos / PMU?</td><td>${yesNo(d.mq_tatreaction)}</td></tr>
-    </table>
-    <h3>Medical Conditions</h3>
-    <p style="font-size:14px;">${esc(d.medicalConditions) || 'None'}</p>
-    <h3>Additional Information</h3>
-    <p style="font-size:14px;">${esc(d.extraInfo) || 'None'}</p>
-    <h3>Consent</h3>
-    <table cellpadding="6" style="border-collapse:collapse;width:100%;font-size:14px;">
-      <tr><td>General consent</td><td>${checked(d.consent_general)} Agreed</td></tr>
-      <tr><td>GDPR &amp; Photography</td><td>${d.gdprConsent === 'agree' ? '✅ Agreed' : '❌ Did not agree'}</td></tr>
-      <tr><td>Booking policy</td><td>${checked(d.consent_policy)} Agreed</td></tr>
-    </table>
-    <h3>Signature</h3>
-    <img src="cid:signature" alt="Client signature" style="border:1px solid #ccc;max-width:500px;">
-  `;
-
-  await transporter.sendMail({
-    from: `"The Treatment Room Website" <${process.env.SMTP_USER}>`,
-    to: 'consultations@hayleycasey.co.uk',
-    replyTo: d.email,
-    subject: `Consultation Form — ${d.fullName}`,
-    html,
-    attachments: sigBase64 ? [{
-      filename: 'signature.png',
-      content: sigBase64,
-      encoding: 'base64',
-      cid: 'signature',
-    }] : [],
-  });
-}
-
 const imgExts = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.ico', '.woff2', '.svg']);
 const textExts = new Set(['.html', '.css', '.js', '.json', '.mjs']);
 
 const server = createServer(async (req, res) => {
-  if (req.method === 'POST' && req.url === '/send-consultation') {
-    try {
-      await handleSendConsultation(req);
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: true }));
-    } catch (err) {
-      console.error('Consultation mail error:', err.message);
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: false }));
-    }
-    return;
-  }
-
   if (req.method === 'POST' && req.url === '/send-message') {
     try {
       await handleSendMessage(req);
@@ -162,7 +79,19 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  const url = decodeURIComponent(req.url === '/' ? '/index.html' : req.url);
+  // Strip the query string (e.g. ?utm_source=…) and resolve folder URLs to index.html,
+  // mirroring Apache: /thank-you → 301 /thank-you/ → /thank-you/index.html
+  const [rawPath, rawQuery] = req.url.split('?');
+  let url = decodeURIComponent(rawPath);
+  if (!url.endsWith('/') && !extname(url)) {
+    try {
+      await readFile(join(__dirname, url, 'index.html'));
+      res.writeHead(301, { Location: url + '/' + (rawQuery ? '?' + rawQuery : '') });
+      res.end();
+      return;
+    } catch {}
+  }
+  if (url.endsWith('/')) url += 'index.html';
   const filePath = join(__dirname, url);
   const ext = extname(filePath).toLowerCase();
   const acceptsGzip = (req.headers['accept-encoding'] || '').includes('gzip');

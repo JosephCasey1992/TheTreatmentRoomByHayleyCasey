@@ -13,19 +13,23 @@ jobs:
 
       - name: Prepare production files
         run: |
-          mkdir -p deploy/brand_assets deploy/fonts deploy/send-message deploy/send-consultation
+          mkdir -p deploy/brand_assets deploy/fonts deploy/send-message
           # Core files
           cp index.html robots.txt sitemap.xml .htaccess site.webmanifest deploy/
           # Favicons
           cp favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png android-chrome-192x192.png android-chrome-512x512.png deploy/
           # PHP handlers
-          cp send-message.php send-consultation.php helpers.php deploy/
+          cp send-message.php helpers.php deploy/
           cp send-message/index.php deploy/send-message/
-          cp send-consultation/index.php deploy/send-consultation/
           # Assets — webp only (originals are not referenced by the site)
           cp brand_assets/*.webp deploy/brand_assets/
           # Fonts
           cp fonts/*.woff2 deploy/fonts/
+          # Hidden Meta-ads landing pages + thank-you pages (not linked anywhere, noindex)
+          # (generated from landing-src/ — run `node landing-src/build.mjs` before committing)
+          for d in lp lip-blush brows eyeliner thank-you thank-you-priority privacy; do
+            mkdir -p deploy/$d && cp -R $d/. deploy/$d/
+          done
 
       - name: Upload via SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4

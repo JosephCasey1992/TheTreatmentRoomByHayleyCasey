@@ -18,3 +18,8 @@ deploy/
 .idea/
 *.swp
 *.swo
+
+# Full-size source photos (converted to WebP in brand_assets/; never deployed)
+photos-to-add/
+photos-to-add 2/
+photos-to-add 3/

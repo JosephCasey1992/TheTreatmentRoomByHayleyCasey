@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>{{TITLE}} | The Treatment Room by Hayley Casey</title>
+<meta name="description" content="{{SUBHEADING}}">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/cg-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/jost-latin.woff2" crossorigin>
+<link rel="preconnect" href="https://tally.so">
+<link rel="stylesheet" href="{{CSS}}">
+<!-- Meta Pixel: loaded by consent.js only after the visitor clicks "Accept" on the cookie banner -->
+<script src="{{CONSENT_JS}}" defer></script>
+</head>
+<body class="has-sticky page-{{SLUG}}">
+<!-- AUTO-GENERATED from landing-src/template.html + landing-src/pages.mjs.
+     Edit those files and run `node landing-src/build.mjs` — don't edit this file directly. -->
+
+<header class="lp-header">
+  <div class="wrap">
+    <a class="lp-logo" href="/" aria-label="The Treatment Room by Hayley Casey — home">
+      <img src="/brand_assets/Brand%20Logo.webp" alt="The Treatment Room by Hayley Casey" width="208" height="200" fetchpriority="high">
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        {{AWARD_HERO}}
+        <h1 class="rise rise-2">{{HEADLINE}}</h1>
+        <p class="hero-sub rise rise-3">{{SUBHEADING}}</p>
+        <a class="btn rise rise-4" href="#check-availability">Check availability</a>
+      </div>
+      {{HERO}}
+    </div>
+  </section>
+
+  <!-- 3. PRICE BOX -->
+  <section class="price-sec" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="price-box">
+        <p class="eyebrow" id="price-title" style="margin-bottom:.75rem">{{TREATMENT_NAME}}</p>
+        <p class="price-total">{{PRICE_TOTAL}}<small>total</small></p>
+        <p class="eyebrow price-stages-title">Pay in stages</p>
+        <ul class="stages">
+{{STAGES}}
+        </ul>
+        {{PRICE_EXTRA}}
+        <p class="price-note">£75 non-refundable deposit secures your date.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHAT'S INCLUDED + styles -->
+  <section class="sec" style="padding-top:var(--s4)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Your treatment</p>
+        <h2 class="section-title">What's included</h2>
+        <span class="divider-line"></span>
+      </div>
+      <ul class="included">
+{{INCLUDED}}
+      </ul>
+      {{STYLES}}
+    </div>
+  </section>
+
+  <!-- 5. CONSULTATION -->
+  <section style="padding:0 0 var(--s5)">
+    <div class="wrap">
+      <div class="consult">
+        <p><strong>Not sure yet?</strong>Phone consultations are free. Prefer to meet in person? Face-to-face consultations are £25, taken off your treatment price if you book.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ABOUT HAYLEY -->
+  <section class="sec sec-cream">
+    <div class="wrap about">
+      {{ABOUT_IMG}}
+      <div class="about-copy">
+        <p class="eyebrow" style="margin-bottom:.6rem">About me</p>
+        <h2 class="section-title">Hi, I'm Hayley <span style="font-size:.75em">♡</span></h2>
+        {{AWARD_ABOUT}}
+        <p>I am a permanent makeup artist specialising in lip blush, hyper-realism brows and eyeliner. I love the most natural results and feel like a less is more approach to permanent makeup.</p>
+        <p>I first had my brows done in 2019 and loved how they didn't wash off, saved me a job in the mornings and made me feel more confident without makeup — so I went on to train with the same company that did mine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. REVIEWS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">From my clients</p>
+        <h2 class="section-title">Reviews</h2>
+        <span class="divider-line"></span>
+      </div>
+      <div class="reviews">
+{{REVIEWS}}
+      </div>
+      <a class="google-reviews" href="{{GOOGLE_REVIEWS_URL}}" target="_blank" rel="noopener">
+        <span class="google-reviews-stars" aria-hidden="true">★★★★★</span>
+        <span class="google-reviews-text"><strong>Rated 5 stars on Google</strong> with over 70 reviews</span>
+        <span class="google-reviews-link">Read them on Google <span aria-hidden="true">→</span></span>
+      </a>
+      <!-- 11. Second CTA after reviews -->
+      <div class="after-cta"><a class="btn" href="#check-availability">Check availability</a></div>
+    </div>
+  </section>
+
+  <!-- 8. RESULTS GALLERY -->
+  <section class="sec sec-cream">
+    <div class="wrap">
+      <div class="sec-head">
+        {{GALLERY_EYEBROW}}
+        <h2 class="section-title">{{GALLERY_TITLE}}</h2>
+        <p class="gallery-sub">A mix of fresh and healed results. Colour softens as it heals.</p>
+        <span class="divider-line"></span>
+      </div>
+{{GALLERY}}
+    </div>
+  </section>
+
+  <!-- 9. ENQUIRY FORM -->
+  <section class="sec" id="check-availability">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">{{TREATMENT_NAME}}</p>
+        <h2 class="section-title">Check availability</h2>
+        <span class="divider-line"></span>
+      </div>
+      <div class="form-card">
+        <!-- data-tally-src is built by /lp/landing.js (base + treatment + utm_*) before Tally's embed.js runs -->
+        <iframe data-tally-base="https://tally.so/embed/e5Qxvo?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" data-treatment="{{SLUG}}" loading="lazy" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" title="Check availability"></iframe>
+        <noscript><p class="center"><a class="btn" href="https://tally.so/r/e5Qxvo?treatment={{SLUG}}">Open the enquiry form</a></p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="sec sec-cream">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Ask me anything</p>
+        <h2 class="section-title">Frequently asked questions</h2>
+        <span class="divider-line"></span>
+      </div>
+      <div class="faq">
+{{FAQS}}
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 12. FOOTER -->
+<footer class="lp-footer">
+  <p class="f-name">The Treatment Room by Hayley Casey</p>
+  <p>Urmston, Manchester · By appointment only</p>
+  <p>Clinic hours: Monday, Wednesday &amp; Friday 9:30am–3:00pm</p>
+  <p>Instagram <a href="https://www.instagram.com/hayleycaseypmu" target="_blank" rel="noopener">@hayleycaseypmu</a></p>
+  <p><a href="/privacy/">Privacy</a> · <button type="button" data-cookie-settings>Cookie settings</button></p>
+</footer>
+
+<!-- 11. Sticky mobile CTA -->
+<div class="sticky-cta"><a class="btn" href="#check-availability">Check availability</a></div>
+
+<script src="{{JS}}" defer></script>
+</body>
+</html>

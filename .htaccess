@@ -4,7 +4,6 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 RewriteRule ^send-message$ send-message.php [L,QSA]
-RewriteRule ^send-consultation$ send-consultation.php [L,QSA]
 
 # Block web access to dev/config/internal files
 <FilesMatch "(^\.env|\.mjs$|CLAUDE\.md|README\.md|package(-lock)?\.json|screenshot|serve\.|helpers\.php)">

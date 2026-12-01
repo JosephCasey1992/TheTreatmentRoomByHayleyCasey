@@ -24,11 +24,9 @@ Live at **[hayleycasey.co.uk](https://hayleycasey.co.uk)**
 ```
 .
 ├── index.html                  # Entire frontend — HTML, CSS, JS all inline
-├── helpers.php                 # Shared PHP functions (h, yn, ck) — not web-accessible
+├── helpers.php                 # Shared PHP function h() — not web-accessible
 ├── send-message.php            # POST handler for contact form → hello@hayleycasey.co.uk
-├── send-consultation.php       # POST handler for consultation form → consultations@hayleycasey.co.uk
 ├── send-message/index.php      # Shim: include('../send-message.php') — for cached-browser compat
-├── send-consultation/index.php # Shim: include('../send-consultation.php')
 ├── robots.txt                  # User-agent: * Allow: / + Sitemap reference
 ├── sitemap.xml                 # All 7 sections listed
 ├── .htaccess                   # HTTPS redirect, rewrite rules, caching, security headers
@@ -41,7 +39,7 @@ Live at **[hayleycasey.co.uk](https://hayleycasey.co.uk)**
 
 ### Why everything is in one `index.html`
 
-The site has no build pipeline. All CSS and JS are inlined so there is exactly one network request for the page. Navigation between sections (`home`, `prices`, `gallery`, `room`, `faqs`, `contact`, `consult`) is handled by `showPage(sectionName)` in JS — sections are shown/hidden with `display:none`/`display:block` via `.page` / `.page.active` CSS classes.
+The site has no build pipeline. All CSS and JS are inlined so there is exactly one network request for the page. Navigation between sections (`home`, `prices`, `gallery`, `room`, `faqs`, `contact`) is handled by `showPage(sectionName)` in JS — sections are shown/hidden with `display:none`/`display:block` via `.page` / `.page.active` CSS classes.
 
 If the site grows significantly, the natural next step is to introduce a build tool (Vite or a simple Node script) that maintains separate source files and inlines them at build time.
 
@@ -102,14 +100,13 @@ Copy `.env.example` to `.env` and fill in values. `.env` is gitignored and never
 
 ## Form endpoints
 
-Both endpoints accept `Content-Type: application/json` POST only. They return `{"ok": true}` on success.
+The endpoint accepts `Content-Type: application/json` POST only. It returns `{"ok": true}` on success.
 
 | Endpoint | Handler | Sends to |
 |---|---|---|
 | `POST /send-message.php` | `send-message.php` | `hello@hayleycasey.co.uk` |
-| `POST /send-consultation.php` | `send-consultation.php` | `consultations@hayleycasey.co.uk` |
 
-Payload limits: 32 KB (contact form), 512 KB (consultation — signature PNG adds bulk).
+Payload limit: 32 KB (contact form).
 
 ---
 
@@ -124,3 +121,19 @@ Payload limits: 32 KB (contact form), 512 KB (consultation — signature PNG add
 **Cloudflare rate limiting** — A WAF rate-limiting rule blocks IPs that POST to the form endpoints more than 5 times per 10 seconds. Configured in the Cloudflare dashboard (cannot be expressed in `.htaccess` when behind Cloudflare proxy).
 
 **webp only in production** — `brand_assets/` contains both original format files (`.jpg`/`.jpeg`/`.png`) and `.webp` conversions. Only webp files are deployed. The originals are kept locally as source material for future re-exports.
+
+---
+
+## Meta-ads landing pages (hidden)
+
+`/lip-blush/`, `/brows/`, `/eyeliner/`, `/thank-you/`, `/thank-you-priority/` — reached only from Meta ads. Not linked from the site or sitemap; every page has `noindex, nofollow`.
+
+| Path | Purpose |
+|---|---|
+| `landing-src/template.html` | Shared HTML structure for the three treatment pages |
+| `landing-src/pages.mjs` | Per-page content (headline, prices, reviews, FAQs…) |
+| `lp/consent.js` | Cookie banner + Meta Pixel (loads the pixel only after "Accept"); used by every page |
+| `landing-src/build.mjs` | Run `node landing-src/build.mjs` to regenerate `lip-blush/`, `brows/`, `eyeliner/` |
+| `lp/landing.css`, `lp/landing.js` | Shared styles (tokens copied from `index.html`) and Tally/sticky-CTA script |
+
+Edit `landing-src/`, rebuild, commit the generated `*/index.html` files. The thank-you pages are plain hand-written HTML.
