@@ -1,5 +1,5 @@
 /* Landing pages — shared script (no dependencies).
-   1. Builds the Tally embed URL (base + treatment + utm_* + fbclid + fbp)
+   1. Builds the Tally embed URL (base + treatment + utm_* + fbclid + fbp + ua)
       and only THEN loads Tally's embed.js, which reads data-tally-src.
       On submit, notes the treatment so the thank-you page can send Meta "Lead".
    2. Safety-net redirect of the whole window after submission (see below).
@@ -15,8 +15,8 @@
      Passed to the form as hidden fields: treatment, utm_source, utm_campaign,
      utm_content, fbclid (from this page's URL) and fbp (Meta's _fbp cookie,
      which only exists once the visitor has accepted cookies and the pixel has
-     loaded). The form is loaded as it nears the screen, so a visitor who clicks
-     "Accept" on arriving still has their _fbp passed through. */
+     loaded), and ua (the browser's user agent). The form is loaded as it nears the screen, so a visitor who clicks
+     "OK" on arriving still has their _fbp passed through. */
   var CONSENT_KEY = 'ttr-cookie-consent';
   var URL_KEYS = UTM_KEYS.concat(['fbclid']);
   function readCookie(name) {
@@ -39,6 +39,7 @@
     });
     var fbp = readCookie('_fbp');
     if (fbp) params.push(['fbp', fbp]);
+    if (navigator.userAgent) params.push(['ua', navigator.userAgent]);
     var query = params.map(function (p) {
       return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]);
     }).join('&');
