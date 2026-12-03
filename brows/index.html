@@ -14,6 +14,19 @@
 <link rel="stylesheet" href="/lp/landing.css?v=337e4613">
 <!-- Meta Pixel: loaded by consent.js only after the visitor clicks "Accept" on the cookie banner -->
 <script src="/lp/consent.js?v=10ca4645" defer></script>
+<style>
+  .page-brows main>section:nth-of-type(2){background:transparent}
+  .page-brows main>section:nth-of-type(5),.page-brows .price-sec,.page-brows .price-sec+section{background:var(--cream)}
+  .page-brows main>section:nth-of-type(5){padding:var(--s5) 0 var(--s4)!important}
+  .page-brows .price-sec{margin-top:0;padding-bottom:var(--s2)}
+  .page-brows .btn{letter-spacing:.1em;padding-left:1.25rem;padding-right:1.25rem}
+  .page-brows .included li:last-child:nth-child(odd){grid-column:1/-1}
+  .page-brows .consult{max-width:560px;background:var(--dark);border-left:0;box-shadow:var(--shadow-2);padding:1.75rem 1.5rem;text-align:center}
+  .page-brows .consult p{font-size:1.02rem;font-weight:400;color:var(--cream-light)}
+  .page-brows .consult strong{font-size:1.75rem;line-height:1.2;color:#fff;margin-bottom:.5rem}
+  .wa-line{text-align:center;font-size:.92rem;margin-top:var(--s3)}
+  .wa-line a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+</style>
 </head>
 <body class="has-sticky page-brows">
 <!-- AUTO-GENERATED from landing-src/template.html + landing-src/pages.mjs.
@@ -35,59 +48,34 @@
         <p class="eyebrow hero-award-small rise"><span class="star" aria-hidden="true">★</span> From an award-winning permanent makeup artist</p>
         <h1 class="rise rise-2">Natural-looking brows that don't wash off</h1>
         <p class="hero-sub rise rise-3">Hyper-realism, powder and combination brows, tailored to your face</p>
-        <a class="btn rise rise-4" href="#check-availability">Check availability</a>
+        <a class="btn rise rise-4" href="#check-availability">Book your free phone consultation</a>
       </div>
       <figure class="result-hero"><picture><source media="(max-width:879px)" srcset="/brand_assets/brows-before-after-12-600.webp?v=0e3f00e5"><img src="/brand_assets/brows-before-after-12-600.webp?v=0e3f00e5" srcset="/brand_assets/brows-before-after-12-600.webp?v=0e3f00e5 600w, /brand_assets/brows-before-after-12.webp?v=70a6c58d 1200w" sizes="(min-width:880px) 420px, 100vw" width="1200" height="1044" alt="Faint brows before and fuller hair-stroke brows after, eyes open, by Hayley Casey" fetchpriority="high"></picture></figure>
     </div>
   </section>
 
-  <!-- 3. PRICE BOX -->
-  <section class="price-sec" aria-labelledby="price-title">
-    <div class="wrap">
-      <div class="price-box">
-        <p class="eyebrow" id="price-title" style="margin-bottom:.75rem">Brows</p>
-        <p class="price-total">£350<small>total</small></p>
-        <p class="eyebrow price-stages-title">Pay in stages</p>
-        <ul class="stages">
-          <li class="stage"><span class="stage-n">1</span><span class="stage-name">Deposit to secure your date</span><span class="stage-val">£75</span></li>
-          <li class="stage"><span class="stage-n">2</span><span class="stage-name">On your first session</span><span class="stage-val">£225</span></li>
-          <li class="stage"><span class="stage-n">3</span><span class="stage-name">At your top-up session</span><span class="stage-val">£50</span></li>
-        </ul>
-        
-        <p class="price-note">£75 non-refundable deposit secures your date.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. WHAT'S INCLUDED + styles -->
-  <section class="sec" style="padding-top:var(--s4)">
+  <!-- 8. RESULTS GALLERY -->
+  <section class="sec sec-cream">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Your treatment</p>
-        <h2 class="section-title">What's included</h2>
+        <p class="eyebrow">Real results</p>
+        <h2 class="section-title">Before &amp; after</h2>
+        <p class="gallery-sub">A mix of fresh and healed results. Colour softens as it heals.</p>
         <span class="divider-line"></span>
       </div>
-      <ul class="included">
-        <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg><span>First session</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg><span>Top-up session</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg><span>Numbing for comfort</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg><span>Aftercare pack to take home</span></li>
-      </ul>
-      <p class="lead" style="margin-top:var(--s4)">Brow treatments can create, define and fill your brows depending on your brow goals, your starting point and your maintenance goals. All 3 styles can be very natural and/or more bold depending on your style and your goals.</p>
-      <div class="styles cols-3">
-        <div class="style-card"><h3>Hyper-realism brows</h3><p>Hair-stroke brows.</p></div>
-        <div class="style-card"><h3>Powder brows</h3><p>A similar result to a brow tint.</p></div>
-        <div class="style-card"><h3>Combination brows</h3><p>Some hair-strokes and some shading.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. CONSULTATION -->
-  <section style="padding:0 0 var(--s5)">
-    <div class="wrap">
-      <div class="consult">
-        <p><strong>Not sure yet?</strong>Phone consultations are free. Prefer to meet in person? Face-to-face consultations are £25, taken off your treatment price if you book.</p>
-      </div>
+        <div class="results-track" id="resultsTrack" tabindex="0" aria-label="Results gallery — swipe or use the arrows">
+          <figure class="result-card"><img src="/brand_assets/brows-before-after-7-600.webp?v=68e06132" srcset="/brand_assets/brows-before-after-7-600.webp?v=68e06132 600w, /brand_assets/brows-before-after-7.webp?v=e9abc49c 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Brows before and after hyper-realism brows from several angles by Hayley Casey" loading="lazy" decoding="async"></figure>
+          <figure class="result-card"><img src="/brand_assets/brows-before-after-8-600.webp?v=7ed8ad33" srcset="/brand_assets/brows-before-after-8-600.webp?v=7ed8ad33 600w, /brand_assets/brows-before-after-8.webp?v=cabf53e2 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Brows in three stages, from before to finished hair-stroke brows, by Hayley Casey" loading="lazy" decoding="async"></figure>
+          <figure class="result-card"><img src="/brand_assets/brows-before-after-9-600.webp?v=00dd1ec5" srcset="/brand_assets/brows-before-after-9-600.webp?v=00dd1ec5 600w, /brand_assets/brows-before-after-9.webp?v=09c7c5b5 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Brows before and after by Hayley Casey" loading="lazy" decoding="async"></figure>
+          <figure class="result-card"><img src="/brand_assets/brows-before-after-10-600.webp?v=683369b6" srcset="/brand_assets/brows-before-after-10-600.webp?v=683369b6 600w, /brand_assets/brows-before-after-10.webp?v=49c87ef3 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Faint brows before and fuller brows after by Hayley Casey" loading="lazy" decoding="async"></figure>
+          <figure class="result-card"><img src="/brand_assets/brows-before-after-11-600.webp?v=c48e7f49" srcset="/brand_assets/brows-before-after-11-600.webp?v=c48e7f49 600w, /brand_assets/brows-before-after-11.webp?v=16c97d4a 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Sparse brows before and defined brows after by Hayley Casey" loading="lazy" decoding="async"></figure>
+          <figure class="result-card"><img src="/brand_assets/brows-result-1-600.webp?v=ef63946b" srcset="/brand_assets/brows-result-1-600.webp?v=ef63946b 600w, /brand_assets/brows-result-1.webp?v=f94026f5 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Close-up of hair-stroke brows by Hayley Casey" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="results-nav">
+          <button class="results-arrow" type="button" data-dir="-1" aria-label="Previous result"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="results-hint">Swipe to see more</span>
+          <button class="results-arrow" type="button" data-dir="1" aria-label="Next result"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2L10 7L5 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
     </div>
   </section>
 
@@ -124,32 +112,56 @@
         <span class="google-reviews-link">Read them on Google <span aria-hidden="true">→</span></span>
       </a>
       <!-- 11. Second CTA after reviews -->
-      <div class="after-cta"><a class="btn" href="#check-availability">Check availability</a></div>
+      <div class="after-cta"><a class="btn" href="#check-availability">Book your free phone consultation</a></div>
     </div>
   </section>
 
-  <!-- 8. RESULTS GALLERY -->
-  <section class="sec sec-cream">
+  <!-- 4. WHAT'S INCLUDED + styles -->
+  <section class="sec" style="padding-top:var(--s4)">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Real results</p>
-        <h2 class="section-title">Before &amp; after</h2>
-        <p class="gallery-sub">A mix of fresh and healed results. Colour softens as it heals.</p>
+        <p class="eyebrow">Your treatment</p>
+        <h2 class="section-title">What's included</h2>
         <span class="divider-line"></span>
       </div>
-        <div class="results-track" id="resultsTrack" tabindex="0" aria-label="Results gallery — swipe or use the arrows">
-          <figure class="result-card"><img src="/brand_assets/brows-before-after-7-600.webp?v=68e06132" srcset="/brand_assets/brows-before-after-7-600.webp?v=68e06132 600w, /brand_assets/brows-before-after-7.webp?v=e9abc49c 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Brows before and after hyper-realism brows from several angles by Hayley Casey" loading="lazy" decoding="async"></figure>
-          <figure class="result-card"><img src="/brand_assets/brows-before-after-8-600.webp?v=7ed8ad33" srcset="/brand_assets/brows-before-after-8-600.webp?v=7ed8ad33 600w, /brand_assets/brows-before-after-8.webp?v=cabf53e2 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Brows in three stages, from before to finished hair-stroke brows, by Hayley Casey" loading="lazy" decoding="async"></figure>
-          <figure class="result-card"><img src="/brand_assets/brows-before-after-9-600.webp?v=00dd1ec5" srcset="/brand_assets/brows-before-after-9-600.webp?v=00dd1ec5 600w, /brand_assets/brows-before-after-9.webp?v=09c7c5b5 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Brows before and after by Hayley Casey" loading="lazy" decoding="async"></figure>
-          <figure class="result-card"><img src="/brand_assets/brows-before-after-10-600.webp?v=683369b6" srcset="/brand_assets/brows-before-after-10-600.webp?v=683369b6 600w, /brand_assets/brows-before-after-10.webp?v=49c87ef3 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Faint brows before and fuller brows after by Hayley Casey" loading="lazy" decoding="async"></figure>
-          <figure class="result-card"><img src="/brand_assets/brows-before-after-11-600.webp?v=c48e7f49" srcset="/brand_assets/brows-before-after-11-600.webp?v=c48e7f49 600w, /brand_assets/brows-before-after-11.webp?v=16c97d4a 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Sparse brows before and defined brows after by Hayley Casey" loading="lazy" decoding="async"></figure>
-          <figure class="result-card"><img src="/brand_assets/brows-result-1-600.webp?v=ef63946b" srcset="/brand_assets/brows-result-1-600.webp?v=ef63946b 600w, /brand_assets/brows-result-1.webp?v=f94026f5 1200w" sizes="(min-width:768px) 340px, 300px" width="1200" height="1500" alt="Close-up of hair-stroke brows by Hayley Casey" loading="lazy" decoding="async"></figure>
-        </div>
-        <div class="results-nav">
-          <button class="results-arrow" type="button" data-dir="-1" aria-label="Previous result"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="results-hint">Swipe to see more</span>
-          <button class="results-arrow" type="button" data-dir="1" aria-label="Next result"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2L10 7L5 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
+      <ul class="included">
+        <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg><span>First session</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg><span>Top-up session</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg><span>Aftercare pack to take home</span></li>
+      </ul>
+      <p class="lead" style="margin-top:var(--s4)">Brow treatments can create, define and fill your brows depending on your brow goals, your starting point and your maintenance goals. All 3 styles can be very natural and/or more bold depending on your style and your goals.</p>
+      <div class="styles cols-3">
+        <div class="style-card"><h3>Hyper-realism brows</h3><p>Hair-stroke brows.</p></div>
+        <div class="style-card"><h3>Powder brows</h3><p>A similar result to a brow tint.</p></div>
+        <div class="style-card"><h3>Combination brows</h3><p>Some hair-strokes and some shading.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRICE BOX -->
+  <section class="price-sec" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="price-box">
+        <p class="eyebrow" id="price-title" style="margin-bottom:.75rem">Brows</p>
+        <p class="price-total">£350<small>total</small></p>
+        <p class="eyebrow price-stages-title">Pay in stages</p>
+        <ul class="stages">
+          <li class="stage"><span class="stage-n">1</span><span class="stage-name">Deposit to secure your date</span><span class="stage-val">£75</span></li>
+          <li class="stage"><span class="stage-n">2</span><span class="stage-name">On your first session</span><span class="stage-val">£225</span></li>
+          <li class="stage"><span class="stage-n">3</span><span class="stage-name">At your top-up session</span><span class="stage-val">£50</span></li>
+        </ul>
+        
+        <p class="price-note">£75 non-refundable deposit secures your date.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONSULTATION -->
+  <section style="padding:0 0 var(--s5)">
+    <div class="wrap">
+      <div class="consult">
+        <p><strong>Not sure yet?</strong>Phone consultations are free. Prefer to meet in person? Face-to-face consultations are £25, taken off your treatment price if you book.</p>
+      </div>
     </div>
   </section>
 
@@ -158,7 +170,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Brows</p>
-        <h2 class="section-title">Check availability</h2>
+        <h2 class="section-title">Book your free phone consultation</h2>
         <span class="divider-line"></span>
       </div>
       <div class="form-card">
@@ -166,6 +178,7 @@
         <iframe data-tally-base="https://tally.so/embed/e5Qxvo?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" data-treatment="brows" loading="lazy" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" title="Check availability"></iframe>
         <noscript><p class="center"><a class="btn" href="https://tally.so/r/e5Qxvo?treatment=brows">Open the enquiry form</a></p></noscript>
       </div>
+      <p class="wa-line"><a class="text-link" href="https://wa.me/447396290950" target="_blank" rel="noopener">Got a question? Message Hayley on WhatsApp</a></p>
     </div>
   </section>
 
@@ -202,7 +215,7 @@
 </footer>
 
 <!-- 11. Sticky mobile CTA -->
-<div class="sticky-cta"><a class="btn" href="#check-availability">Check availability</a></div>
+<div class="sticky-cta"><a class="btn" href="#check-availability">Book your free phone consultation</a></div>
 
 <script src="/lp/landing.js?v=12ee9895" defer></script>
 </body>

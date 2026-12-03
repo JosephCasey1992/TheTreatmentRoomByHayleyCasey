@@ -43,6 +43,30 @@ const asset = (urlPath) => {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tick = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg>';
 
+// Optional per-page changes to the shared template (a page without these settings is unchanged):
+// sectionOrder, ctaText (button and form heading wording), whatsapp (link under the form), pageCss.
+function pageTemplate(p) {
+  let t = template;
+  const swap = (from, to) => {
+    if (!t.includes(from)) throw new Error(`Template text not found: ${from}`);
+    t = t.replaceAll(from, () => to);
+  };
+  if (p.ctaText) swap('href="#check-availability">Check availability</a>', `href="#check-availability">${esc(p.ctaText)}</a>`);
+  if (p.ctaText) swap('<h2 class="section-title">Check availability</h2>', `<h2 class="section-title">${esc(p.ctaText)}</h2>`);
+  if (p.pageCss) swap('</head>', `<style>${p.pageCss}</style>\n</head>`);
+  if (p.whatsapp) swap('</noscript>\n      </div>\n', `</noscript>\n      </div>\n      <p class="wa-line"><a class="text-link" href="${esc(p.whatsapp)}" target="_blank" rel="noopener">Got a question? Message Hayley on WhatsApp</a></p>\n`);
+  if (p.sectionOrder) {
+    const sections = {};
+    const start = t.indexOf('<main>\n') + 7;
+    const end = t.indexOf('</main>');
+    for (const m of t.slice(start, end).matchAll(/^  <!-- (\d+)\. [^\n]*-->\n  <section[\s\S]*?^  <\/section>\n/gm)) sections[m[1]] = m[0];
+    const wanted = [...p.sectionOrder].map(String).sort().join();
+    if (wanted !== Object.keys(sections).sort().join()) throw new Error('sectionOrder must list every template section once');
+    t = t.slice(0, start) + p.sectionOrder.map((n) => sections[n]).join('\n') + t.slice(end);
+  }
+  return t;
+}
+
 function render(p) {
   const awardHero = p.awardProminent
     ? `<div class="award rise" role="img" aria-label="Award: Best Lip Blush Artist 0–3 Years, UK &amp; Ireland 2025">
@@ -131,7 +155,7 @@ function render(p) {
     CSS: asset('/lp/landing.css'),
     JS: asset('/lp/landing.js'),
   };
-  return josephLinks(template.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
+  return josephLinks(pageTemplate(p).replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
     if (!(k in vars)) throw new Error(`Unknown placeholder ${m} in template`);
     return vars[k];
   }));

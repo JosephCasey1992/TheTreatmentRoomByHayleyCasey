@@ -95,6 +95,24 @@ export const pages = [
   },
   {
     slug: 'brows',
+    // Brows-only layout. Numbers are the section numbers in template.html:
+    // hero, before & after, about, reviews, what's included, price card, "Not sure yet?", form, FAQ.
+    sectionOrder: [1, 8, 6, 7, 4, 3, 5, 9, 10],
+    ctaText: 'Book your free phone consultation',
+    whatsapp: 'https://wa.me/447396290950',
+    pageCss: `
+  .page-brows main>section:nth-of-type(2){background:transparent}
+  .page-brows main>section:nth-of-type(5),.page-brows .price-sec,.page-brows .price-sec+section{background:var(--cream)}
+  .page-brows main>section:nth-of-type(5){padding:var(--s5) 0 var(--s4)!important}
+  .page-brows .price-sec{margin-top:0;padding-bottom:var(--s2)}
+  .page-brows .btn{letter-spacing:.1em;padding-left:1.25rem;padding-right:1.25rem}
+  .page-brows .included li:last-child:nth-child(odd){grid-column:1/-1}
+  .page-brows .consult{max-width:560px;background:var(--dark);border-left:0;box-shadow:var(--shadow-2);padding:1.75rem 1.5rem;text-align:center}
+  .page-brows .consult p{font-size:1.02rem;font-weight:400;color:var(--cream-light)}
+  .page-brows .consult strong{font-size:1.75rem;line-height:1.2;color:#fff;margin-bottom:.5rem}
+  .wa-line{text-align:center;font-size:.92rem;margin-top:var(--s3)}
+  .wa-line a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+`,
     title: "Natural-looking brows that don't wash off",
     treatmentName: 'Brows',
     awardProminent: false,
@@ -109,7 +127,7 @@ export const pages = [
       ['On your first session', '£225'],
       ['At your top-up session', '£50'],
     ],
-    included: INCLUDED_TWO_SESSIONS,
+    included: INCLUDED_TWO_SESSIONS.filter((t) => t !== 'Numbing for comfort'),
     stylesIntro: 'Brow treatments can create, define and fill your brows depending on your brow goals, your starting point and your maintenance goals. All 3 styles can be very natural and/or more bold depending on your style and your goals.',
     styles: [
       ['Hyper-realism brows', 'Hair-stroke brows.'],
