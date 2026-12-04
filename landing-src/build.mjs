@@ -1,46 +1,16 @@
 // Generates /lip-blush/index.html, /brows/index.html and /eyeliner/index.html
 // from landing-src/template.html + landing-src/pages.mjs.
-// Usage (from the project root):  node landing-src/build.mjs
+// Usage (from the project root):  npm run build   (builds the main site too)
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
-import { createHash } from 'crypto';
-import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
+import { join } from 'path';
 import { pages, GOOGLE_REVIEWS_URL } from './pages.mjs';
 import { JOSEPH_SITE_URL, LASER_REMOVAL_PATH } from './site-config.mjs';
+import { root, asset, esc, josephLinks } from './shared.mjs';
 
 const LASER_REMOVAL_URL = JOSEPH_SITE_URL + LASER_REMOVAL_PATH;
-
-// Laser removal links are marked data-joseph-link="<path>". While JOSEPH_SITE_URL
-// isn't a real web address yet, they're shown as plain "coming soon" text instead
-// of a broken link. Set the address in site-config.mjs and rebuild to turn them on.
-const JOSEPH_LIVE = /^https?:\/\/[^\s[\]]+$/.test(JOSEPH_SITE_URL);
-const JOSEPH_PENDING_TEXT = "Joseph's laser removal website is coming soon.";
-const LINK_STYLE = 'color:var(--rose);text-decoration:none;border-bottom:1px solid var(--blush)';
-const josephLinks = (html) => html.replace(
-  /<(a|span)\s([^>]*?)data-joseph-link=(["'])([^"']*)\3([^>]*)>[^<]*<\/\1>/g,
-  (m, tag, before, q, path, after) => {
-    const attrs = before + after;
-    const isLanding = /class=["']text-link["']/.test(attrs) || /data-joseph-kind=["']landing["']/.test(attrs);
-    const kind = ` data-joseph-kind=${q}${isLanding ? 'landing' : 'main'}${q}`;
-    if (!JOSEPH_LIVE) return `<span data-joseph-link=${q}${path}${q}${kind} style=${q}font-style:italic${q}>${JOSEPH_PENDING_TEXT}</span>`;
-    const look = isLanding ? ` class=${q}text-link${q}` : ` style=${q}${LINK_STYLE}${q}`;
-    return `<a${look} href=${q}${JOSEPH_SITE_URL}${path}${q} data-joseph-link=${q}${path}${q}${kind} target=${q}_blank${q} rel=${q}noopener${q}>Find out more about laser removal →</a>`;
-  });
-
-const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, '..');
-const template = readFileSync(join(here, 'template.html'), 'utf8');
+const template = readFileSync(join(root, 'landing-src', 'template.html'), 'utf8');
 // The Meta Pixel lives in /lp/consent.js and only loads after cookie consent.
 
-// Cache-busting: append ?v=<short content hash> so browsers/Cloudflare fetch a
-// file again whenever its contents change (images are cached for a year).
-const asset = (urlPath) => {
-  const file = join(root, decodeURIComponent(urlPath));
-  const hash = createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8);
-  return `${urlPath.replace(/ /g, '%20')}?v=${hash}`;
-};
-
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tick = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg>';
 
 // Optional per-page changes to the shared template (a page without these settings is unchanged):
@@ -169,15 +139,14 @@ for (const p of pages) {
 }
 
 // Hand-written pages: keep their shared stylesheet / consent script links versioned.
-for (const rel of ['thank-you/index.html', 'thank-you-priority/index.html', 'privacy/index.html', 'index.html']) {
+// (The main site pages are built by site-src/build.mjs.)
+for (const rel of ['thank-you/index.html', 'thank-you-priority/index.html', 'privacy/index.html']) {
   const file = join(root, rel);
   const html = readFileSync(file, 'utf8')
     .replace(/href="\/lp\/landing\.css(\?v=[0-9a-f]+)?"/, `href="${asset('/lp/landing.css')}"`)
     .replace(/src="\/lp\/consent\.js(\?v=[0-9a-f]+)?"/, `src="${asset('/lp/consent.js')}"`)
     // Laser removal links (data-joseph-link): working links, or "coming soon" text until the address is set.
-    .replace(/[\s\S]*/, josephLinks)
-    // Homepage treatment card photos: add ?v=<hash> so browsers fetch a replaced photo straight away.
-    .replace(/brand_assets\/(treatment-[a-z]+(?:-600)?\.webp)(\?v=[0-9a-f]+)?/g, (m, file) => asset('/brand_assets/' + file).slice(1));
+    .replace(/[\s\S]*/, josephLinks);
   writeFileSync(file, html);
   console.log(`✓ ${rel} (shared file versions updated)`);
 }

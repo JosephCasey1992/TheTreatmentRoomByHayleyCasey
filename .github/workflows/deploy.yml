@@ -27,7 +27,9 @@ jobs:
           cp fonts/*.woff2 deploy/fonts/
           # Hidden Meta-ads landing pages + thank-you pages (not linked anywhere, noindex)
           # (generated from landing-src/ — run `node landing-src/build.mjs` before committing)
-          for d in lp lip-blush brows eyeliner thank-you thank-you-priority privacy; do
+          for d in assets lp lip-blush brows eyeliner thank-you thank-you-priority privacy \
+                   prices results the-treatment-room faqs contact \
+                   lip-blush-manchester eyebrows-manchester permanent-eyeliner-manchester pmu-removal-undo-redo; do
             mkdir -p deploy/$d && cp -R $d/. deploy/$d/
           done
 

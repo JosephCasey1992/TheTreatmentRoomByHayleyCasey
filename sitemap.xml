@@ -2,38 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hayleycasey.co.uk/</loc>
-    <lastmod>2026-04-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://hayleycasey.co.uk/#prices</loc>
-    <lastmod>2026-04-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://hayleycasey.co.uk/prices/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://hayleycasey.co.uk/#gallery</loc>
-    <lastmod>2026-04-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://hayleycasey.co.uk/results/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://hayleycasey.co.uk/#room</loc>
-    <lastmod>2026-04-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://hayleycasey.co.uk/the-treatment-room/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://hayleycasey.co.uk/#faqs</loc>
-    <lastmod>2026-04-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://hayleycasey.co.uk/faqs/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://hayleycasey.co.uk/#contact</loc>
-    <lastmod>2026-04-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://hayleycasey.co.uk/contact/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://hayleycasey.co.uk/lip-blush-manchester/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://hayleycasey.co.uk/eyebrows-manchester/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://hayleycasey.co.uk/permanent-eyeliner-manchester/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://hayleycasey.co.uk/pmu-removal-undo-redo/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://hayleycasey.co.uk/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

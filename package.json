@@ -8,6 +8,7 @@
   "type": "module",
   "scripts": {
     "start": "node serve.mjs",
+    "build": "node site-src/build.mjs && node landing-src/build.mjs",
     "screenshot": "node screenshot.mjs http://localhost:3000"
   },
   "repository": {

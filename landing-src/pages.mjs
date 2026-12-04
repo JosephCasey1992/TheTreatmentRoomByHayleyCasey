@@ -1,5 +1,7 @@
 // Link for "Rated 5 stars on Google with over 70 reviews" (shown under the reviews on all three pages).
 // For an exact link: Google Business Profile → "Read reviews" → Share, and paste it here.
+// Hayley's Google Business Profile (reviews).
+export const GOOGLE_PROFILE_URL = 'https://www.google.com/maps?cid=11950501374063483966';
 export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/search/?api=1&query=The%20Treatment%20Room%20by%20Hayley%20Casey%20Urmston';
 
 // Content for the three Meta-ads landing pages.
@@ -21,9 +23,10 @@ const WHAT_IS_PMU = {
   q: 'What is permanent makeup (PMU)?',
   a: 'Permanent makeup is a form of micro-pigmentation. I use a digital machine (very similar to a tattoo machine) to implant pigments into skin and lip tissue. I use different needles (cartridges) for different treatments, desired results and skin types. The main differences with a tattoo and permanent makeup are the pigments used and where the pigments are implanted.',
 };
-const PAINFUL = {
+// Numbing is described in general terms only (not who applies it, when, or the product).
+export const PAINFUL = {
   q: 'Is PMU painful?',
-  a: 'I pre-numb your lips and brows before any tattooing starts and I keep numbing throughout the treatment too. Most of my clients have initial worries about the pain before their appointment however, they have all been very pleasantly surprised and some have had a good snooze during the treatment.',
+  aHtml: "Your treatment area is numbed for comfort. Most of my clients have initial worries about the pain before their appointment however, they have all been very pleasantly surprised and some have had a good snooze during the treatment. Don't just take my word for it, though: <a class=\"text-link\" href=\"https://www.google.com/maps?cid=11950501374063483966\" target=\"_blank\" rel=\"noopener\">see what my clients say</a> about how it felt.",
 };
 const LASTS = {
   q: 'How long does PMU last?',
@@ -39,7 +42,7 @@ const PATCH = {
 };
 const PREP_GENERAL = 'Please avoid using retinols for 2 weeks prior to any permanent makeup appointment as this makes the skin more sensitive. For 24 hours before your appointments please avoid caffeine, taking ibuprofen (if possible) and alcohol as these can make you more likely to bleed which can hinder the treatment and results.';
 
-const INCLUDED_TWO_SESSIONS = ['First session', 'Top-up session', 'Numbing for comfort', 'Aftercare pack to take home'];
+const INCLUDED_TWO_SESSIONS = ['First session', 'Top-up session', 'Numbed for comfort', 'Aftercare pack to take home'];
 
 const reviewPh = (t) => ({ ph: true, text: `REVIEW – ${t}` });
 const galleryPh = (t, n = 6) => Array.from({ length: n }, (_, i) => `RESULT ${i + 1} – ${t}`);
@@ -77,9 +80,6 @@ export const pages = [
       { name: 'lip-blush-before-after-2', alt: 'Lips before with makeup, before natural, and immediately after sheer lip blush by Hayley Casey' },
     ],
     reviews: [
-      { text: "Hayley did an amazing job on my lip blush. She was extremely professional, talking me through each step as she went through the process. Pain free and they look amazing 👏", by: 'Angela H. — Lip Blush' },
-      { text: "Absolutely love my lip blush! Hayley is amazing, she takes her time to explain everything she is doing during the process constantly checking you're still numb so you feel no pain and also gives you an aftercare pack with everything you need! Cannot recommend her enough! xxx", by: 'Anna C. — Lip Blush' },
-      { text: "Absolutely made up with my lip blush, Hayley really listens to what you want. I was struggling to decide so asked Hayley to match colours up against my complexion. The colour and shape are perfect. I felt so comfortable during my appointment, no pain at all and you can tell Hayley loves what she does, the results speak for themselves. Would definitely recommend to anyone thinking to have lip blush. She's the best!!!", by: 'Helen — Lip Blush' },
     ],
     faqs: [
       WHAT_IS_PMU,
@@ -98,7 +98,7 @@ export const pages = [
     // Brows-only layout. Numbers are the section numbers in template.html:
     // hero, before & after, about, reviews, what's included, price card, "Not sure yet?", form, FAQ.
     sectionOrder: [1, 8, 6, 7, 4, 3, 5, 9, 10],
-    ctaText: 'Book your free phone consultation',
+    ctaText: 'Free phone consultation – no obligation',
     whatsapp: 'https://wa.me/447396290950',
     pageCss: `
   .page-brows main>section:nth-of-type(2){background:transparent}
@@ -127,7 +127,7 @@ export const pages = [
       ['On your first session', '£225'],
       ['At your top-up session', '£50'],
     ],
-    included: INCLUDED_TWO_SESSIONS.filter((t) => t !== 'Numbing for comfort'),
+    included: INCLUDED_TWO_SESSIONS.filter((t) => t !== 'Numbed for comfort'),
     stylesIntro: 'Brow treatments can create, define and fill your brows depending on your brow goals, your starting point and your maintenance goals. All 3 styles can be very natural and/or more bold depending on your style and your goals.',
     styles: [
       ['Hyper-realism brows', 'Hair-stroke brows.'],
@@ -174,7 +174,7 @@ export const pages = [
       ['On the day', '£175'],
     ],
     priceExtra: 'One session, no top-up needed.',
-    included: ['Single session', 'Numbing for comfort', 'Aftercare pack to take home', 'A tailored approach'],
+    included: ['Single session', 'Numbed for comfort', 'Aftercare pack to take home', 'A tailored approach'],
     stylesIntro: 'Hayley enhances your upper lash line making your lashes appear more full and your eyes wider. Small dots can be added to your lower lash line creating subtle density.',
     styles: [],
     galleryTitle: 'Before & after',
@@ -182,13 +182,10 @@ export const pages = [
     // Real Google reviews from clients of other treatments (no eyeliner reviews yet);
     // the treatment after the name makes that clear.
     reviews: [
-      { text: "Recently had lip blush. I was a bit nervous but Hayley put me at ease from the start. She's a true professional who has a lovely manner about her. Her knowledge and advice was invaluable for me to pick the right colour for my complexion. I am delighted with the results. The area was clean and comfortable and the procedure wasn't painful. Hayley provided numbing cream and checked I was ok throughout. She also provided an aftercare pack, which is great. Hayley clearly enjoys what she does and is a perfectionist. If you're considering getting lip blush, I wouldn't hesitate to recommend Hayley.", by: 'Anne-Maria E. — Lip Blush' },
-      { text: "I recently had my lip blush with Hayley and I am absolutely over the moon with them. I have never had permanent make up before and even from the first contact she made me feel very comfortable and at ease, explaining the process and reassuring me that she would not continue until I was completely happy with the colour and shape. Hayley's home studio is absolutely spotless and she was totally professional, reassuring and friendly. On the day of the appointment she went through all the colours with me and recommended a mix based on how I wanted the final result to look and my skin and lip tone. She took her time to make sure that I was completely happy with the shape before commencing the blush and the whole process was complete pain free. I would thoroughly recommend Hayley if you are looking for a professional and relaxing experience and a natural result. Thanks Hayley 🥰 I cannot wait for my top up xx", by: 'Connie G. — Lip Blush' },
-      { text: "Just had my brows done by the lovely Hayley Casey, she talked me through everything before my appointment. She has a lovely studio, very hygienic and calming. I had very thin eyebrows before, absolutely love my eyebrows now and will be returning in 6 weeks for a top up. Hayley makes you feel very calm and at ease, no pain when having them done, and they look so natural compared to some I have seen. Would highly recommend Hayley if you're looking for a very natural brow or lip blush. Thank you Hayley.", by: 'Donna K. — Brows' },
     ],
     faqs: [
       WHAT_IS_PMU,
-      { q: 'Is PMU painful?', a: 'I pre-numb the area before any tattooing starts and I keep numbing throughout the treatment too. Most of my clients have initial worries about the pain before their appointment however, they have all been very pleasantly surprised and some have had a good snooze during the treatment.' },
+      PAINFUL,
       // Eyeliner sentences taken from the main site FAQ "How long does PMU last?"
       { q: 'How long does PMU last?', a: 'Eyeliner is typically longer lasting due to the pigments used and so colour boosts for eyeliner are typically required around 4 years+ your initial treatment. Things like sun exposure, smoking, lifestyle and skin treatments can make your permanent makeup results fade more quickly and/or cool in the skin.' },
       // From the main site FAQ "How long does an appointment take?"
