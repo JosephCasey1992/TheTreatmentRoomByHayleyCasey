@@ -31,7 +31,7 @@ function pageTemplate(p) {
     swap(`<div class="after-cta"><a class="btn" href="#check-availability">${cta}</a></div>`, `<div class="after-cta"><a class="btn" href="#check-availability">${cta}</a><p class="wa-alt-wrap">${wa}</p></div>`);
   }
   if (p.pageCss) swap('</head>', `<style>${p.pageCss}</style>\n</head>`);
-  if (p.whatsapp) swap('</noscript>\n      </div>\n', `</noscript>\n      </div>\n      <p class="wa-line"><a class="text-link" href="${esc(p.whatsapp)}" target="_blank" rel="noopener">Got a question? Message Hayley on WhatsApp</a></p>\n`);
+  if (p.whatsapp) swap('</noscript>\n      </div>\n', `</noscript>\n      </div>\n      <p class="wa-line"><a class="text-link" href="${esc(p.whatsapp)}" target="_blank" rel="noopener" data-wa-contact>Got a question? Message Hayley on WhatsApp</a></p>\n`);
   if (p.sectionOrder) {
     const sections = {};
     const start = t.indexOf('<main>\n') + 7;
