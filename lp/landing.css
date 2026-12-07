@@ -266,3 +266,20 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rise{animation:rise .7s var(--ease) both}
 .rise-2{animation-delay:.08s}.rise-3{animation-delay:.16s}.rise-4{animation-delay:.24s}
+
+/* ---------- WhatsApp: secondary link under CTA buttons (brows ad page) ---------- */
+.wa-alt-wrap{margin-top:.9rem}
+.wa-alt{display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:400;color:var(--rose);border-bottom:1px solid var(--blush);padding-bottom:1px;transition:color .2s,border-color .2s}
+.wa-alt .wa-icon{flex-shrink:0;color:#168f4a;transition:transform .35s var(--spring)}
+.wa-alt:hover{color:var(--dark);border-color:var(--dark)}
+.wa-alt:hover .wa-icon{transform:scale(1.12)}
+.wa-alt:active{opacity:.7}
+.wa-alt:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+/* ---------- WhatsApp: big green button (thank-you pages) ---------- */
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;padding:1.05rem .75rem;text-align:center;line-height:1.3;background:#168f4a;border:1px solid #168f4a;color:#fff;font-family:Jost,sans-serif;font-size:.92rem;font-weight:500;letter-spacing:0;box-shadow:0 6px 22px rgba(22,143,74,.28),0 2px 6px rgba(22,143,74,.18);transition:background-color .25s,border-color .25s,transform .35s var(--spring),box-shadow .3s}
+.btn-wa .wa-icon{width:21px;height:21px;flex-shrink:0}
+.btn-wa:hover{background:#127a3f;border-color:#127a3f;transform:translateY(-2px);box-shadow:0 10px 30px rgba(22,143,74,.32),0 3px 8px rgba(22,143,74,.2)}
+.btn-wa:active{transform:translateY(0) scale(.98)}
+.btn-wa:focus-visible{outline:2px solid var(--dark);outline-offset:3px}
+.ty-wa{margin:var(--s3) 0 var(--s3)}
+.ty-wa-note{font-size:.85rem;color:var(--muted);margin-top:.6rem !important;margin-bottom:0 !important}

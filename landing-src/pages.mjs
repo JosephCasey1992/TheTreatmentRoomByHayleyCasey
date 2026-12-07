@@ -100,6 +100,11 @@ export const pages = [
     sectionOrder: [1, 8, 6, 7, 4, 3, 5, 9, 10],
     ctaText: 'Free phone consultation – no obligation',
     whatsapp: 'https://wa.me/447396290950',
+    // Smaller WhatsApp link under the hero and after-reviews buttons (fires Meta "Contact" only with cookie consent).
+    ctaWhatsapp: {
+      href: 'https://wa.me/447396290950?text=Hi%20Hayley%2C%20I%27ve%20seen%20your%20brows%20advert%20and%20would%20like%20to%20find%20out%20more%20%F0%9F%98%8A',
+      label: 'Prefer to chat? Message Hayley on WhatsApp',
+    },
     pageCss: `
   .page-brows main>section:nth-of-type(2){background:transparent}
   .page-brows main>section:nth-of-type(5),.page-brows .price-sec,.page-brows .price-sec+section{background:var(--cream)}

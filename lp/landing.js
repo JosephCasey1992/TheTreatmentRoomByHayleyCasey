@@ -143,6 +143,14 @@
     setTimeout(function () { window.top.location.href = target; }, 3000);
   });
 
+  /* ---------- WhatsApp links: Meta "Contact" event ----------
+     Sent only if the visitor accepted cookies (the pixel is only loaded after "OK"). */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-wa-contact]'), function (a) {
+    a.addEventListener('click', function () {
+      if (consented() && typeof window.fbq === 'function') window.fbq('track', 'Contact');
+    });
+  });
+
   /* ---------- Collapsible long reviews ----------
      A review is collapsed to 6 lines only if its measured text is taller than
      6 lines at the current width. Re-measured after web fonts load (the serif

@@ -11,6 +11,7 @@ const LASER_REMOVAL_URL = JOSEPH_SITE_URL + LASER_REMOVAL_PATH;
 const template = readFileSync(join(root, 'landing-src', 'template.html'), 'utf8');
 // The Meta Pixel lives in /lp/consent.js and only loads after cookie consent.
 
+const WA_ICON = '<svg class="wa-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.46-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.77 6.68c0 5.21-4.24 9.44-9.46 9.44zm8.05-17.5A11.3 11.3 0 0 0 12.05.67C5.78.67.67 5.77.67 12.04c0 2 .52 3.96 1.52 5.68L.57 23.33l5.74-1.5a11.33 11.33 0 0 0 5.73 1.46h.01c6.27 0 11.38-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg>';
 const tick = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><polyline points="6 10.5 9 13.5 14.5 7.5"/></svg>';
 
 // Optional per-page changes to the shared template (a page without these settings is unchanged):
@@ -23,6 +24,12 @@ function pageTemplate(p) {
   };
   if (p.ctaText) swap('href="#check-availability">Check availability</a>', `href="#check-availability">${esc(p.ctaText)}</a>`);
   if (p.ctaText) swap('<h2 class="section-title">Check availability</h2>', `<h2 class="section-title">${esc(p.ctaText)}</h2>`);
+  if (p.ctaWhatsapp) {
+    const wa = `<a class="wa-alt" href="${esc(p.ctaWhatsapp.href)}" target="_blank" rel="noopener" data-wa-contact>${WA_ICON}<span>${esc(p.ctaWhatsapp.label)}</span></a>`;
+    const cta = esc(p.ctaText || 'Check availability');
+    swap(`<a class="btn rise rise-4" href="#check-availability">${cta}</a>`, `<a class="btn rise rise-4" href="#check-availability">${cta}</a>\n        <p class="wa-alt-wrap rise rise-4">${wa}</p>`);
+    swap(`<div class="after-cta"><a class="btn" href="#check-availability">${cta}</a></div>`, `<div class="after-cta"><a class="btn" href="#check-availability">${cta}</a><p class="wa-alt-wrap">${wa}</p></div>`);
+  }
   if (p.pageCss) swap('</head>', `<style>${p.pageCss}</style>\n</head>`);
   if (p.whatsapp) swap('</noscript>\n      </div>\n', `</noscript>\n      </div>\n      <p class="wa-line"><a class="text-link" href="${esc(p.whatsapp)}" target="_blank" rel="noopener">Got a question? Message Hayley on WhatsApp</a></p>\n`);
   if (p.sectionOrder) {
