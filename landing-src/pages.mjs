@@ -99,7 +99,7 @@ export const pages = [
     // hero, before & after, about, reviews, what's included, price card, "Not sure yet?", form, FAQ.
     sectionOrder: [1, 8, 6, 7, 4, 3, 5, 9, 10],
     ctaText: 'Free phone consultation – no obligation',
-    whatsapp: 'https://wa.me/447396290950',
+    whatsapp: 'https://wa.me/447396290950?text=Hi%20Hayley%2C%20I%27ve%20seen%20your%20brows%20advert%20and%20would%20like%20to%20find%20out%20more%20%F0%9F%98%8A',
     // Smaller WhatsApp link under the hero and after-reviews buttons (fires Meta "Contact" only with cookie consent).
     ctaWhatsapp: {
       href: 'https://wa.me/447396290950?text=Hi%20Hayley%2C%20I%27ve%20seen%20your%20brows%20advert%20and%20would%20like%20to%20find%20out%20more%20%F0%9F%98%8A',
