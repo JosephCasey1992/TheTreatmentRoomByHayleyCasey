@@ -14,7 +14,7 @@ export const NAP = {
   full: 'The Treatment Room by Hayley Casey, 205 Moorside Road, Urmston, Manchester M41 5SJ',
   phone: '+447396290950',
   whatsappDisplay: '07396 290950',
-  whatsappUrl: 'https://wa.me/447396290950',
+  whatsappUrl: 'https://wa.me/447396290950?text=Hi%20Hayley%2C%20I%27ve%20been%20looking%20at%20your%20website%20and%20I%27d%20like%20to%20find%20out%20more%20%F0%9F%98%8A',
   googleUrl: 'https://www.google.com/maps?cid=11950501374063483966',
 };
 
@@ -53,7 +53,7 @@ export const PAGES = [
   { path: '/faqs/', file: 'faqs',
     title: 'Permanent Makeup FAQs | Hayley Casey, Urmston, Manchester',
     description: 'Permanent makeup FAQs by award-winning artist Hayley Casey in Urmston, Manchester. Everything you need to know before your Lip Blush, Brows or Eyeliner appointment.' },
-  { path: '/contact/', file: 'contact', findUsButton: '<a class="btn" href="https://wa.me/447396290950" target="_blank" rel="noopener">Message on WhatsApp</a>',
+  { path: '/contact/', file: 'contact', findUsButton: '<a class="btn" href="https://wa.me/447396290950?text=Hi%20Hayley%2C%20I%27ve%20been%20looking%20at%20your%20website%20and%20I%27d%20like%20to%20find%20out%20more%20%F0%9F%98%8A" target="_blank" rel="noopener" data-wa-contact>Message on WhatsApp</a>',
     title: 'Contact & Book | Hayley Casey Permanent Makeup, Urmston, Manchester',
     description: 'Contact award-winning permanent makeup artist Hayley Casey in Urmston, Manchester. Specialising in Lip Blush, Hyper-Realism Brows and Eyeliner. Book your consultation today.' },
 ];
