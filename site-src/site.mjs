@@ -38,7 +38,7 @@ const OLD_HASH_LINKS = `<script>(function(){var m={"#prices":"/prices/","#galler
 
 // Pages built from site-src/pages/<file>.html
 export const PAGES = [
-  { path: '/', file: 'home', headExtra: OLD_HASH_LINKS,
+  { path: '/', file: 'home', headExtra: '<meta name="google-site-verification" content="WR2VCa01UT5KR5AdNTGo_zXqfecHzQ8hDWD-CqKQsSk" />\n' + OLD_HASH_LINKS,
     title: 'The Treatment Room by Hayley Casey | Permanent Makeup Artist Urmston, Manchester',
     description: 'Award-winning permanent makeup artist in Urmston, Manchester. Specialising in Lip Blush, Hyper-Realism Brows and Eyeliner. Book your consultation today.' },
   { path: '/prices/', file: 'prices',
